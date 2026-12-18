@@ -33,7 +33,7 @@ class HttpRepository(Repository):
     def _request(self, method, url, **kwargs):
         try:
             response = requests.request(method, url, timeout=5, **kwargs)
-            if response.status_code in (408, 500, 502, 503, 504):
+            if response.status_code in (408, 500, 503, 504):
                 raise TemporaryError(f"HTTP {response.status_code}")
             response.raise_for_status()
             return response
