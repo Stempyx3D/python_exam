@@ -9,7 +9,6 @@ from uuid import uuid4
 
 import requests
 
-# Замініть адресу на адресу журналу з вашого API.
 URL = "http://localhost:5000/records"
 
 class StorageError(Exception):
@@ -87,7 +86,6 @@ class OfflineRepository(Repository):
         )""")
 
     def save(self, record):
-        # Спочатку зберігаємо запис на диску.
         with self.db:
             self.db.execute("INSERT OR REPLACE INTO records VALUES (?, ?, 1)",
                             (record["id"], json.dumps(record)))
@@ -103,7 +101,6 @@ class OfflineRepository(Repository):
             except TemporaryError:
                 print("Сервер недоступний. Записи залишились у черзі.")
                 return
-            # Лише після підтвердження сервера знімаємо позначку.
             with self.db:
                 self.db.execute("UPDATE records SET pending=0 WHERE id=?", (key,))
 
